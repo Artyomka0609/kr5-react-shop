@@ -44,6 +44,6 @@ export default function HomePage() {
     <div className="section-title row"><h2>Популярные товары</h2>
       <Link className="more" to="/catalog">Весь каталог <ArrowRight size={19} /></Link>
     </div>
-    <ProductList products={popular.length ? popular : products.slice(0, 4)} />
+    <ProductList products={popular.length ? popular : products.slice(0, 4)} empty="В каталоге пока нет товаров." />
   </>
 }

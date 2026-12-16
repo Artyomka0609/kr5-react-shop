@@ -19,16 +19,16 @@ import { read, write } from './utils/storage'
 import './App.css'
 
 function StoreRoutes() {
-  const { pathname } = useLocation()
+  const { pathname, key, state } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return <Routes>
     <Route path="/" element={<HomePage />} />
-    <Route path="/catalog" element={<CatalogPage key="catalog" />} />
+    <Route path="/catalog" element={<CatalogPage key={state?.catalogKey || key} />} />
     <Route path="/catalog/:productId" element={<ProductPage key={pathname} />} />
-    <Route path="/favorites" element={<CatalogPage key="favorites" favorites />} />
+    <Route path="/favorites" element={<CatalogPage key={state?.catalogKey || key} favorites />} />
     <Route path="/compare" element={<ComparePage />} />
     <Route path="/cart" element={<CartPage />} />
-    <Route path="/order" element={<OrderPage />} />
+    <Route path="/order" element={<OrderPage key={key} />} />
     <Route path="/orders" element={<OrdersPage />} />
     <Route path="*" element={<NotFoundPage />} />
   </Routes>

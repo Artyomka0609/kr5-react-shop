@@ -51,7 +51,7 @@ export default function ShopProvider({ children, products }) {
     const { lines, total } = summarize(state, products)
     if (lines.length) {
       const order = {
-        id: crypto.randomUUID(), date: new Date().toISOString(), total,
+        id: crypto.randomUUID?.() ?? String(Date.now()), date: new Date().toISOString(), total,
         lines: lines.map(({ id, title, quantity }) => ({ id, title, quantity })),
       }
       save({ orders: [order, ...state.orders], cart: {}, promo: '' })

@@ -3,7 +3,7 @@ import { Button } from '@mui/material'
 import { ArrowLeft } from 'lucide-react'
 import NotFoundPage from './NotFoundPage'
 import { Price, Purchase, Rating, SelectionButtons } from '../components/ProductCard'
-import { imageUrl } from '../utils/productUtils'
+import ProductPhoto from '../components/ProductPhoto'
 import { useShop } from '../hooks/useShop'
 import { getProductById } from '../api/productsApi'
 import { useRequest } from '../hooks/useRequest'
@@ -21,7 +21,7 @@ export default function ProductPage() {
     <Link className="more back" to={state?.catalog || '/catalog'}><ArrowLeft size={18} />Назад в каталог</Link>
     <section className="details">
       <div className="visual">
-        <img src={imageUrl(product)} alt={product.title} />
+        <ProductPhoto product={product} />
         <SelectionButtons product={product} />
       </div>
       <div className="stack">
@@ -35,7 +35,7 @@ export default function ProductPage() {
         {product.isAvailable && <span className="saving">В наличии</span>}
         <div className="actions">
           <Purchase product={product} full />
-          <Button component={Link} to="/order" variant="outlined">К заявке</Button>
+          <Button component={Link} to={'/order?product=' + product.id} variant="outlined">Задать вопрос</Button>
         </div>
         <h2>Характеристики</h2>
         <dl>{product.specs.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>

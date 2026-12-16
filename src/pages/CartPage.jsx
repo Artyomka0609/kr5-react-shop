@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { Alert, Button, IconButton } from '@mui/material'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import { useShop } from '../hooks/useShop'
-import { imageUrl, itemUrl, price } from '../utils/productUtils'
+import ProductPhoto from '../components/ProductPhoto'
+import { itemUrl, price } from '../utils/productUtils'
 import { limit } from '../utils/basket'
 import Receipt from '../components/Receipt'
 
@@ -13,7 +14,7 @@ export default function CartPage() {
     {!lines.length ? <Alert severity="info" action={<Button component={Link} to="/catalog">В каталог</Button>}>Корзина пока пуста</Alert>
       : <div className="split">
         <div>{lines.map(item => <article className="basket-line" key={item.id}>
-          <img src={imageUrl(item)} alt="" />
+          <ProductPhoto product={item} />
           <Link to={itemUrl(item)}>{item.title}</Link>
           <div className="quantity">
             <IconButton title="Уменьшить" disabled={item.quantity === 1} onClick={() => change(item, -1)}><Minus size={16} /></IconButton>

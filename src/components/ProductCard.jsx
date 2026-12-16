@@ -3,7 +3,8 @@ import { Card, IconButton, Button } from '@mui/material'
 import StarRounded from '@mui/icons-material/StarRounded'
 import { Heart, ChartNoAxesColumn, ShoppingBag, Check } from 'lucide-react'
 import { useShop } from '../hooks/useShop'
-import { imageUrl, itemUrl, price } from '../utils/productUtils'
+import ProductPhoto from './ProductPhoto'
+import { itemUrl, price } from '../utils/productUtils'
 
 export function SelectionButtons({ product }) {
   const { shop, toggle } = useShop()
@@ -49,7 +50,7 @@ export default function ProductCard({ product }) {
   return <Card variant="outlined" component="article" className="product-card">
     <div className="visual">
       <Link to={itemUrl(product)} state={state} tabIndex={-1} aria-hidden="true">
-        <img src={imageUrl(product)} alt={product.title} loading="lazy" />
+        <ProductPhoto product={product} />
       </Link>
       {product.badge && <span className={product.oldPrice ? 'flag sale' : 'flag'}>{product.badge}</span>}
       <SelectionButtons product={product} />

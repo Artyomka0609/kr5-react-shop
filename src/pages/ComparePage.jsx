@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Alert, Button } from '@mui/material'
 import { useShop } from '../hooks/useShop'
-import { imageUrl, itemUrl, price } from '../utils/productUtils'
+import ProductPhoto from '../components/ProductPhoto'
+import { itemUrl, price } from '../utils/productUtils'
 
 export default function ComparePage() {
   const { shop, products, toggle } = useShop()
@@ -17,7 +18,7 @@ export default function ComparePage() {
     {!items.length ? <Alert severity="info">Нажмите «Сравнить» на карточках, чтобы выбрать до трёх моделей.</Alert>
       : <div className="scroll" tabIndex={0}><table>
         <thead><tr><th>Модель</th>{items.map(item => <th key={item.id}>
-          <Link to={itemUrl(item)}><img src={imageUrl(item)} alt="" />{item.title}</Link>
+          <Link to={itemUrl(item)}><ProductPhoto product={item} />{item.title}</Link>
           <Button onClick={() => toggle('compare', item)}>Убрать</Button>
         </th>)}</tr></thead>
         <tbody>{rows.map(([label, getValue]) => <tr key={label}>
