@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Card, IconButton, Button } from '@mui/material'
 import StarRounded from '@mui/icons-material/StarRounded'
 import { Heart, ChartNoAxesColumn, ShoppingBag, Check } from 'lucide-react'
@@ -44,9 +44,11 @@ export function Rating({ product }) {
 }
 
 export default function ProductCard({ product }) {
+  const { pathname, search } = useLocation()
+  const state = pathname === '/catalog' ? { catalog: pathname + search } : null
   return <Card variant="outlined" component="article" className="product-card">
     <div className="visual">
-      <Link to={itemUrl(product)} tabIndex={-1} aria-hidden="true">
+      <Link to={itemUrl(product)} state={state} tabIndex={-1} aria-hidden="true">
         <img src={imageUrl(product)} alt={product.title} loading="lazy" />
       </Link>
       {product.badge && <span className={product.oldPrice ? 'flag sale' : 'flag'}>{product.badge}</span>}
@@ -54,7 +56,7 @@ export default function ProductCard({ product }) {
     </div>
     <div className="card-copy">
       <div className="row"><span className="muted">{product.category}</span><Rating product={product} /></div>
-      <h3><Link to={itemUrl(product)}>{product.title.replace(/^(Наушники|Мышь|Клавиатура) /, '')}</Link></h3>
+      <h3><Link to={itemUrl(product)} state={state}>{product.title.replace(/^(Наушники|Мышь|Клавиатура) /, '')}</Link></h3>
       <div className="row purchase"><Price product={product} /><Purchase product={product} /></div>
     </div>
   </Card>

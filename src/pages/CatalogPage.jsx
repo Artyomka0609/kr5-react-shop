@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@mui/material'
 import CatalogControls from '../components/CatalogControls'
@@ -12,12 +12,15 @@ export default function CatalogPage({ favorites = false }) {
   const { products, shop } = useShop()
   const [params, setParams] = useSearchParams()
   const categories = [...new Set(products.map(product => product.category))]
-  const [filters, setFilters] = useState(() => ({
+  const [filters, setFilters] = useState(defaults)
+  useEffect(() => {
+    setFilters({
     query: params.get('q') || '',
-    category: categories.includes(params.get('category')) ? params.get('category') : '',
+    category: products.some(item => item.category === params.get('category')) ? params.get('category') : '',
     sort: ['asc', 'desc', 'name'].includes(params.get('sort')) ? params.get('sort') : 'default',
     available: params.get('available') === '1',
-  }))
+    })
+  }, [params, products])
   const items = favorites ? products.filter(item => shop.favorites.includes(item.id)) : products
   const visibleProducts = selectProducts(items, filters)
 
