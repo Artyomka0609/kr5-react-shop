@@ -1,15 +1,24 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Card, IconButton, Button } from '@mui/material'
 import StarRounded from '@mui/icons-material/StarRounded'
-import { Heart, ChartNoAxesColumn, ShoppingBag, Check } from 'lucide-react'
+import { Heart, ChartNoAxesColumn, ShoppingBag, Check, ArrowUpRight, Cable } from 'lucide-react'
 import { useShop } from '../hooks/useShop'
 import ProductPhoto from './ProductPhoto'
 import { itemUrl, price } from '../utils/productUtils'
 
-export function SelectionButtons({ product }) {
+export function SelectionButtons({ product, inline }) {
   const { shop, toggle } = useShop()
   const liked = shop.favorites.includes(product.id)
   const compared = shop.compare.includes(product.id)
+  if (inline) return <div className="card-links">
+    <button aria-pressed={compared} title={compared ? 'Убрать из сравнения' : 'Сравнить'}
+      onClick={() => toggle('compare', product)}>{compared ? 'В сравнении' : 'Сравнить'}</button>
+    <button aria-pressed={liked} title={liked ? 'Убрать из избранного' : 'В избранное'}
+      onClick={() => toggle('favorites', product)}>
+      <Heart size={16} fill={liked ? 'currentColor' : 'none'} />
+      <span>{liked ? 'В избранном' : 'В избранное'}</span>
+    </button>
+  </div>
   return <div className="pick">
     <IconButton aria-pressed={liked} title={liked ? 'Убрать из избранного' : 'В избранное'} onClick={() => toggle('favorites', product)}>
       <Heart size={20} fill={liked ? 'currentColor' : 'none'} />
@@ -20,14 +29,15 @@ export function SelectionButtons({ product }) {
   </div>
 }
 
-export function Purchase({ product }) {
+export function Purchase({ product, compact }) {
   const { shop, change } = useShop()
   const inCart = Boolean(shop.cart[product.id])
   const label = inCart ? 'В корзине' : 'В корзину'
   if (!product.isAvailable) return <span className="muted">Нет в наличии</span>
   const props = inCart ? { component: Link, to: '/cart' } : { onClick: () => change(product, 1) }
   const icon = inCart ? <Check size={19} /> : <ShoppingBag size={19} />
-  return <Button className="buy" {...props} variant="contained" startIcon={icon}
+  return <Button className="buy" {...props} variant={compact && !inCart ? 'outlined' : 'contained'}
+    startIcon={compact && !inCart ? null : icon} endIcon={compact && !inCart ? <ArrowUpRight size={18} /> : null}
     aria-label={label + ' — ' + product.title}>{label}</Button>
 }
 
@@ -52,14 +62,21 @@ export default function ProductCard({ product }) {
         <ProductPhoto product={product} />
       </Link>
       {product.badge && <span className={product.oldPrice ? 'flag sale' : 'flag'}>{product.badge}</span>}
-      <SelectionButtons product={product} />
     </div>
     <div className="card-copy">
-      <div className="row"><span className="muted">{product.category}</span><Rating product={product} /></div>
+      <span className="card-category">{product.category}</span>
       <h3><Link to={itemUrl(product)} state={state}>{product.title.replace(/^(Наушники|Мышь|Клавиатура) /, '')}</Link></h3>
+      <div className="card-specs">
+        <span><Cable size={14} />{product.specs[0]?.[1]}</span>
+        <Rating product={product} />
+      </div>
       <div className="purchase">
-        <Price product={product} />
-        <Purchase product={product} />
+        <div className="price-row">
+          <Price product={product} />
+          <Link to={itemUrl(product)} state={state}>Подробнее ↗</Link>
+        </div>
+        <SelectionButtons product={product} inline />
+        <Purchase product={product} compact />
       </div>
     </div>
   </Card>

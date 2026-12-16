@@ -34,16 +34,24 @@ export default function CatalogPage({ favorites = false }) {
   }
 
   return <>
-    <div className="row heading">
-      <h1>{favorites ? 'Избранное' : 'Каталог'}</h1>
-      <span role="status">Найдено {visibleProducts.length} из {items.length}</span>
+    <div className="catalog-heading">
+      <nav className="crumbs" aria-label="Путь по сайту">
+        <Link to="/">Главная</Link> / <span>{favorites ? 'Избранное' : 'Каталог'}</span>
+      </nav>
+      <p className="eyebrow">{favorites ? 'Ваш выбор' : 'Каталог товаров'}</p>
+      <h1>{favorites ? 'Избранное' : 'Техника для рабочего стола'}</h1>
+      <p className="muted">{favorites ? 'Здесь собраны отмеченные вами модели.' : 'Наушники Sony, мыши и клавиатуры Logitech для работы, музыки и игр.'}</p>
     </div>
-    <div className={items.length ? 'catalog-layout' : undefined}>
-      {items.length > 0 && <CatalogControls filters={filters} categories={categories}
-        change={(key, value) => update({ ...filters, [key]: value })} reset={() => update(defaults)} />}
-      <ProductList products={visibleProducts}
-        empty={!products.length ? 'В каталоге пока нет товаров.' : !items.length ? 'Здесь появятся товары, которые вы отметили сердцем.' : 'Ничего не найдено. Попробуйте изменить параметры.'}
-        action={items.length ? <Button onClick={() => update(defaults)}>Очистить фильтры</Button> : <Button component={Link} to="/catalog">В каталог</Button>} />
+    <div className="catalog-links">
+      <Link to="/compare">Сравнение моделей · {shop.compare.length}/3</Link>
+      <Link to={favorites ? '/catalog' : '/favorites'}>{favorites ? 'Все товары' : 'Избранное · ' + shop.favorites.length}</Link>
+      <Link to="/order?consultation=1">Задать вопрос</Link>
     </div>
+    {items.length > 0 && <CatalogControls filters={filters} categories={categories}
+      count={visibleProducts.length} total={items.length}
+      change={(key, value) => update({ ...filters, [key]: value })} reset={() => update(defaults)} />}
+    <ProductList products={visibleProducts}
+      empty={!products.length ? 'В каталоге пока нет товаров.' : !items.length ? 'Здесь появятся товары, которые вы отметили сердцем.' : 'Ничего не найдено. Попробуйте изменить параметры.'}
+      action={items.length ? <Button onClick={() => update(defaults)}>Очистить фильтры</Button> : <Button component={Link} to="/catalog">В каталог</Button>} />
   </>
 }

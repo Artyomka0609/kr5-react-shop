@@ -6,6 +6,7 @@ import { useRequest } from './hooks/useRequest'
 import RequestState from './components/RequestState'
 import ShopProvider from './components/ShopProvider'
 import Header from './components/Header'
+import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import CatalogPage from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
@@ -19,8 +20,11 @@ import { read, write } from './utils/storage'
 import './App.css'
 
 function StoreRoutes() {
-  const { pathname, key, state } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, key, state, hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#faq') document.getElementById('faq')?.scrollIntoView()
+    else if (!state?.catalogKey) window.scrollTo(0, 0)
+  }, [pathname, hash, key, state])
   return <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/catalog" element={<CatalogPage key={state?.catalogKey || key} />} />
@@ -49,12 +53,7 @@ export default function App() {
       <ShopProvider products={request.data}>
         <Header dark={dark} toggleTheme={() => setDark(!dark)} />
         <main className="wrap" id="main" tabIndex={-1}><StoreRoutes /></main>
-        <footer className="site-footer">
-          <div className="wrap footer-inner">
-            <div><strong>ShopProject</strong><p>Наушники, мыши и клавиатуры</p></div>
-            <button className="back-to-top" onClick={() => window.scrollTo({ top: 0 })} aria-label="Наверх" />
-          </div>
-        </footer>
+        <Footer />
       </ShopProvider>}
   </ThemeProvider>
 }

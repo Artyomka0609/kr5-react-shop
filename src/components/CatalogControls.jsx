@@ -1,30 +1,32 @@
-import { FormControl, TextField, Select, InputLabel, MenuItem, Checkbox, FormControlLabel, Button, InputAdornment } from '@mui/material'
 import { Search } from 'lucide-react'
 
-export default function CatalogControls({ filters, categories, change, reset }) {
+export default function CatalogControls({ filters, categories, change, reset, count, total }) {
   return <section className="controls" aria-label="Фильтры каталога">
-    <h2>Фильтры</h2>
-    <TextField type="search" label="Поиск по названию" value={filters.query}
-      onChange={event => change('query', event.target.value)}
-      slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search size={18} /></InputAdornment> } }} />
-    <FormControl>
-      <InputLabel id="category">Категория</InputLabel>
-      <Select labelId="category" label="Категория" value={filters.category || 'all'}
-        onChange={event => change('category', event.target.value === 'all' ? '' : event.target.value)}>
-        <MenuItem value="all">Все категории</MenuItem>
-        {categories.map(category => <MenuItem key={category} value={category}>{category}</MenuItem>)}
-      </Select>
-    </FormControl>
-    <FormControl>
-      <InputLabel id="sort">Сортировка</InputLabel>
-      <Select labelId="sort" label="Сортировка" value={filters.sort} onChange={event => change('sort', event.target.value)}>
-        <MenuItem value="default">По умолчанию</MenuItem>
-        <MenuItem value="asc">Сначала дешевле</MenuItem>
-        <MenuItem value="desc">Сначала дороже</MenuItem>
-        <MenuItem value="name">По названию</MenuItem>
-      </Select>
-    </FormControl>
-    <FormControlLabel control={<Checkbox checked={filters.available} onChange={event => change('available', event.target.checked)} />} label="В наличии" />
-    <Button onClick={reset}>Сбросить</Button>
+    <div className="control-band">
+      <div className="categories" role="group" aria-label="Категория">
+        {['', ...categories].map(category =>
+          <button key={category} aria-pressed={filters.category === category}
+            onClick={() => change('category', category)}>{category || 'Все товары'}</button>)}
+      </div>
+      <label className="catalog-search">
+        <Search size={16} />
+        <input type="search" aria-label="Поиск по названию" placeholder="Поиск по названию"
+          value={filters.query} onChange={event => change('query', event.target.value)} />
+      </label>
+    </div>
+    <div className="result-bar">
+      <span role="status">Найдено {count} из {total}</span>
+      <label><input type="checkbox" checked={filters.available}
+        onChange={event => change('available', event.target.checked)} />В наличии</label>
+      <button onClick={reset}>Сбросить</button>
+      <label className="sort"><span>Сортировка</span>
+        <select aria-label="Сортировка" value={filters.sort} onChange={event => change('sort', event.target.value)}>
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+          <option value="name">По названию</option>
+        </select>
+      </label>
+    </div>
   </section>
 }

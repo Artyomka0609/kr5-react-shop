@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { Search, X } from 'lucide-react'
+import Brand from './Brand'
+import { Search, X, Menu, MapPin, Moon, Sun, Package } from 'lucide-react'
 import { useShop } from '../hooks/useShop'
 
 const contact = '/order?consultation=1'
@@ -28,41 +29,36 @@ export default function Header({ dark, toggleTheme }) {
   return <>
     <a className="skip-link" href="#main">К содержанию</a>
     <div className="topbar"><div className="wrap">
-      <span>Москва<span className="location-extra"> · магазин техники</span></span>
+      <span><MapPin size={13} /> Москва · магазин техники</span>
       <div className="quick-links">
-        <Link to="/compare" aria-label="Сравнение" onClick={close}>
-          Сравнение{shop.compare.length > 0 && ' (' + shop.compare.length + ')'}
-        </Link>
-        <Link to="/orders" onClick={close}>Мои заказы</Link>
-        <Link className="feedback" to={contact} onClick={close}>Обратная связь</Link>
         <button aria-label="Поиск по сайту" aria-expanded={searchOpen}
           onClick={() => { setOpen(false); setSearchOpen(!searchOpen) }}>
-          {searchOpen ? <X size={17} /> : <Search size={16} />}
+          {searchOpen ? <X size={15} /> : <Search size={14} />} Поиск товаров
         </button>
       </div>
     </div></div>
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link className="brand" to="/" aria-label="ShopProject, главная" onClick={close}>
-          <span className="brand-icon" aria-hidden="true"><i /></span>
-          <span className="brand-word">Shop<span>Project</span></span>
-        </Link>
+        <Brand onClick={close} />
         <nav className={open ? 'site-nav open' : 'site-nav'} id="site-nav" aria-label="Основная навигация" onClick={close}>
           <NavLink to="/">Главная</NavLink>
           <NavLink to="/catalog">Каталог</NavLink>
           <NavLink to="/favorites" aria-label="Избранное">Избранное{shop.favorites.length > 0 && ' (' + shop.favorites.length + ')'}</NavLink>
+          <NavLink to="/compare" aria-label="Сравнение">Сравнение{shop.compare.length > 0 && ' (' + shop.compare.length + ')'}</NavLink>
           <NavLink to={contact}>Контакты</NavLink>
         </nav>
-        <Link className="mobile-catalog" to="/catalog" onClick={close}>Каталог товаров</Link>
-        <Link className="cart-link" to="/cart" aria-label="Корзина" onClick={close}>
-          Корзина <span className="cart-count" aria-live="polite">{count}</span>
-        </Link>
+        <div className="header-actions">
+          <Link to="/orders" onClick={close}><Package size={15} /> Мои заказы</Link>
+          <Link className="button button--primary cart-link" to="/cart" aria-label="Корзина" onClick={close}>
+            Корзина <span className="cart-count" aria-live="polite">{count}</span>
+          </Link>
+        </div>
         <button className="theme-toggle" onClick={toggleTheme} title={themeName} aria-label={themeName}>
-          <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+          {dark ? <Sun size={19} /> : <Moon size={19} />}
         </button>
         <button className="menu-toggle" onClick={() => { setSearchOpen(false); setOpen(!open) }}
           aria-label="Меню" aria-controls="site-nav" aria-expanded={open}>
-          {open ? <X size={19} /> : <i aria-hidden="true" />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
       {searchOpen && <form className="wrap site-search" role="search" onSubmit={search}>
