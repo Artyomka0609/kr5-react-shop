@@ -38,10 +38,12 @@ export default function CatalogPage({ favorites = false }) {
       <h1>{favorites ? 'Избранное' : 'Каталог'}</h1>
       <span role="status">Найдено {visibleProducts.length} из {items.length}</span>
     </div>
-    {items.length > 0 && <CatalogControls filters={filters} categories={categories}
-      change={(key, value) => update({ ...filters, [key]: value })} reset={() => update(defaults)} />}
-    <ProductList products={visibleProducts}
-      empty={!products.length ? 'В каталоге пока нет товаров.' : !items.length ? 'Здесь появятся товары, которые вы отметили сердцем.' : 'Ничего не найдено. Попробуйте изменить параметры.'}
-      action={items.length ? <Button onClick={() => update(defaults)}>Очистить фильтры</Button> : <Button component={Link} to="/catalog">В каталог</Button>} />
+    <div className={items.length ? 'catalog-layout' : undefined}>
+      {items.length > 0 && <CatalogControls filters={filters} categories={categories}
+        change={(key, value) => update({ ...filters, [key]: value })} reset={() => update(defaults)} />}
+      <ProductList products={visibleProducts}
+        empty={!products.length ? 'В каталоге пока нет товаров.' : !items.length ? 'Здесь появятся товары, которые вы отметили сердцем.' : 'Ничего не найдено. Попробуйте изменить параметры.'}
+        action={items.length ? <Button onClick={() => update(defaults)}>Очистить фильтры</Button> : <Button component={Link} to="/catalog">В каталог</Button>} />
+    </div>
   </>
 }

@@ -20,16 +20,15 @@ export function SelectionButtons({ product }) {
   </div>
 }
 
-export function Purchase({ product, full = false }) {
+export function Purchase({ product }) {
   const { shop, change } = useShop()
   const inCart = Boolean(shop.cart[product.id])
   const label = inCart ? 'В корзине' : 'В корзину'
   if (!product.isAvailable) return <span className="muted">Нет в наличии</span>
   const props = inCart ? { component: Link, to: '/cart' } : { onClick: () => change(product, 1) }
   const icon = inCart ? <Check size={19} /> : <ShoppingBag size={19} />
-  return full
-    ? <Button {...props} variant="contained" startIcon={icon}>{label}</Button>
-    : <IconButton {...props} className="buy" aria-label={label + ' — ' + product.title}>{icon}</IconButton>
+  return <Button className="buy" {...props} variant="contained" startIcon={icon}
+    aria-label={label + ' — ' + product.title}>{label}</Button>
 }
 
 export function Price({ product }) {
@@ -48,7 +47,7 @@ export default function ProductCard({ product }) {
   const { pathname, search } = useLocation()
   const state = pathname === '/catalog' ? { catalog: pathname + search } : null
   return <Card variant="outlined" component="article" className="product-card">
-    <div className="visual">
+    <div className="visual" data-category={product.category}>
       <Link to={itemUrl(product)} state={state} tabIndex={-1} aria-hidden="true">
         <ProductPhoto product={product} />
       </Link>
@@ -58,7 +57,10 @@ export default function ProductCard({ product }) {
     <div className="card-copy">
       <div className="row"><span className="muted">{product.category}</span><Rating product={product} /></div>
       <h3><Link to={itemUrl(product)} state={state}>{product.title.replace(/^(Наушники|Мышь|Клавиатура) /, '')}</Link></h3>
-      <div className="row purchase"><Price product={product} /><Purchase product={product} /></div>
+      <div className="purchase">
+        <Price product={product} />
+        <Purchase product={product} />
+      </div>
     </div>
   </Card>
 }

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { getProducts } from './api/productsApi'
 import { useRequest } from './hooks/useRequest'
 import RequestState from './components/RequestState'
 import ShopProvider from './components/ShopProvider'
-import Header, { Brand } from './components/Header'
+import Header from './components/Header'
 import HomePage from './pages/HomePage'
 import CatalogPage from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
@@ -48,12 +48,13 @@ export default function App() {
     {request.isLoading || request.error ? <RequestState request={request} /> :
       <ShopProvider products={request.data}>
         <Header dark={dark} toggleTheme={() => setDark(!dark)} />
-        <main className="wrap"><StoreRoutes /></main>
-        <footer><div className="wrap row">
-          <Brand />
-          <Link to="/catalog">Каталог</Link><Link to="/order">Заявка</Link><Link to="/orders">Мои заказы</Link>
-          <button onClick={() => window.scrollTo({ top: 0 })} aria-label="Наверх">↑</button>
-        </div></footer>
+        <main className="wrap" id="main" tabIndex={-1}><StoreRoutes /></main>
+        <footer className="site-footer">
+          <div className="wrap footer-inner">
+            <div><strong>ShopProject</strong><p>Наушники, мыши и клавиатуры</p></div>
+            <button className="back-to-top" onClick={() => window.scrollTo({ top: 0 })} aria-label="Наверх" />
+          </div>
+        </footer>
       </ShopProvider>}
   </ThemeProvider>
 }

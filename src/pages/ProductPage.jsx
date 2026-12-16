@@ -34,7 +34,7 @@ export default function ProductPage() {
         <Price product={product} />
         {product.isAvailable && <span className="saving">В наличии</span>}
         <div className="actions">
-          <Purchase product={product} full />
+          <Purchase product={product} />
           <Button component={Link} to={'/order?product=' + product.id} variant="outlined">Задать вопрос</Button>
         </div>
         <h2>Характеристики</h2>

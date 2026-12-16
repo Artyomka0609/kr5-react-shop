@@ -19,7 +19,7 @@ export default function OrderPage() {
   const { shop, products, count, total, lines, complete } = useShop()
   const [params] = useSearchParams()
   const product = products.find(item => String(item.id) === params.get('product'))
-  const checkout = count > 0 && !product
+  const checkout = count > 0 && !product && !params.has('consultation')
   const [formData, setFormData] = useState(() => restoreDraft(read('draft', blank)))
   const [submitted, setSubmitted] = useState(false)
   const [result, setResult] = useState(null)

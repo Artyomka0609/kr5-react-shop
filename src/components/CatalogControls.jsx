@@ -3,6 +3,7 @@ import { Search } from 'lucide-react'
 
 export default function CatalogControls({ filters, categories, change, reset }) {
   return <section className="controls" aria-label="Фильтры каталога">
+    <h2>Фильтры</h2>
     <TextField type="search" label="Поиск по названию" value={filters.query}
       onChange={event => change('query', event.target.value)}
       slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search size={18} /></InputAdornment> } }} />
