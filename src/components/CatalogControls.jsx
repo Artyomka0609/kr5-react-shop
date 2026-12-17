@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react'
 
-export default function CatalogControls({ filters, categories, change, reset, count, total }) {
+export default function CatalogControls({ filters, categories, change, reset, count, total, invalidRange }) {
   return <section className="controls" aria-label="Фильтры каталога">
     <div className="control-band">
       <div className="categories" role="group" aria-label="Категория">
@@ -14,6 +14,21 @@ export default function CatalogControls({ filters, categories, change, reset, co
           value={filters.query} onChange={event => change('query', event.target.value)} />
       </label>
     </div>
+    <div className="price-filter" role="group" aria-label="Бюджет">
+      <span>Цена, ₽</span>
+      {['min', 'max'].map(key =>
+        <label key={key}>{key === 'min' ? 'От' : 'До'}
+          <input inputMode="numeric" value={filters[key]} maxLength={9}
+            aria-label={key === 'min' ? 'Минимальная цена' : 'Максимальная цена'}
+            aria-invalid={invalidRange} aria-describedby={invalidRange ? 'range-error' : undefined}
+            placeholder={key === 'min' ? '0' : 'Без лимита'}
+            onChange={event => {
+              const value = event.target.value.replace(/\s/g, '')
+              if (/^\d*$/.test(value)) change(key, value)
+            }} />
+        </label>)}
+    </div>
+    {invalidRange && <p id="range-error" role="alert">Минимальная цена не может быть выше максимальной.</p>}
     <div className="result-bar">
       <span role="status">Найдено {count} из {total}</span>
       <label><input type="checkbox" checked={filters.available}

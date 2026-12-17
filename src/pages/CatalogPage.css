@@ -11,6 +11,23 @@
 .categories { gap: 8px; }
 .catalog-search { padding-inline: 12px; min-width: 0; width: min(100%, 290px); color: var(--muted); }
 .catalog-search input { background: none; flex: 1; border: 0; min-width: 0; color: var(--ink); font-weight: 400; }
+.price-filter { display: flex; align-items: center; gap: 14px; margin-top: 20px; font-size: .79rem; }
+.price-filter span { font-weight: 800; white-space: nowrap; }
+.price-filter label { display: flex; min-width: 0; gap: 8px; color: var(--muted); }
+.price-filter input, .share input { background: var(--surface); color: var(--ink); padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; width: 118px; min-width: 0; }
+.price-filter input[aria-invalid=true] { border-color: #bd5645; }
+#range-error { margin-top: 8px; font-size: .85rem; color: #b13625; }
+[data-theme=dark] #range-error { color: #ffbba8; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: .85rem; color: var(--green); }
+.share .MuiButton-root { padding-left: 4px; }
+.share label { width: 100%; }
+.share input { display: block; width: 100%; margin-top: 6px; }
+.recent .section-head { align-items: center; }
+@media (max-width: 420px) {
+  .price-filter { gap: 8px; font-size: .73rem; }
+  .price-filter label { gap: 4px; }
+  .price-filter input { padding-inline: 5px; width: 100%; }
+}
 .result-bar { font-size: .74rem; margin: 20px 0; color: var(--muted); gap: 20px; flex-wrap: wrap; }
 .result-bar button, .card-links button { border: 0; padding: 0; color: var(--accent); background: transparent; }
 .result-bar button, .card-links button, .price-row a { text-decoration: underline; text-underline-offset: .2em; }
@@ -63,7 +80,7 @@
 .purchase .buy { min-height: 40px; font-size: .78rem; font-weight: 600; }
 .purchase .buy:hover { background: var(--accent); color: var(--accent-text); }
 @media (min-width: 55.01rem) {
-  .section .grid .product-card:nth-child(4) { display: none; }
+  .section:not(.recent) .grid .product-card:nth-child(4) { display: none; }
 }
 @media (max-width: 55rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

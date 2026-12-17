@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, ChartNoAxesColumn, Headphones, Mouse, Keyboard } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ProductList from '../components/ProductList'
+import RecentlyViewed from '../components/RecentlyViewed'
 import { price } from '../utils/productUtils'
 import { useShop } from '../hooks/useShop'
 
@@ -86,6 +87,7 @@ export default function HomePage() {
       </div>
       <ProductList products={popular.length ? popular : products.slice(0, 4)} empty="В каталоге пока нет товаров." />
     </section>
+    <RecentlyViewed products={products} />
     <section className="section reading" id="faq">
       <p className="eyebrow">Помощь покупателям</p>
       <h2>Вопросы о магазине</h2>

@@ -3,10 +3,10 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Button } from '@mui/material'
 import CatalogControls from '../components/CatalogControls'
 import ProductList from '../components/ProductList'
-import { selectProducts } from '../utils/productUtils'
+import { priceInput, selectProducts } from '../utils/productUtils'
 import { useShop } from '../hooks/useShop'
 
-const defaults = { query: '', category: '', sort: 'default', available: false }
+const defaults = { query: '', category: '', sort: 'default', available: false, min: '', max: '' }
 
 export default function CatalogPage({ favorites = false }) {
   const { products, shop } = useShop()
@@ -15,11 +15,14 @@ export default function CatalogPage({ favorites = false }) {
   const { key, state } = useLocation()
   const [filters, setFilters] = useState(() => ({
     query: params.get('q') || '',
+    min: priceInput(params.get('min')),
+    max: priceInput(params.get('max')),
     category: products.some(item => item.category === params.get('category')) ? params.get('category') : '',
     sort: ['asc', 'desc', 'name'].includes(params.get('sort')) ? params.get('sort') : 'default',
     available: params.get('available') === '1',
   }))
   const items = favorites ? products.filter(item => shop.favorites.includes(item.id)) : products
+  const invalidRange = filters.max !== '' && Number(filters.min) > Number(filters.max)
   const visibleProducts = selectProducts(items, filters)
 
   function update(next) {
@@ -29,6 +32,8 @@ export default function CatalogPage({ favorites = false }) {
     if (next.category) search.set('category', next.category)
     if (next.sort !== 'default') search.set('sort', next.sort)
     if (next.available) search.set('available', '1')
+    if (next.min) search.set('min', next.min)
+    if (next.max) search.set('max', next.max)
     // Сохраняем фокус в поле при обновлении URL во время ввода.
     setParams(search, { replace: true, state: { catalogKey: state?.catalogKey || key } })
   }
@@ -48,10 +53,10 @@ export default function CatalogPage({ favorites = false }) {
       <Link to="/order?consultation=1">Задать вопрос</Link>
     </div>
     {items.length > 0 && <CatalogControls filters={filters} categories={categories}
-      count={visibleProducts.length} total={items.length}
+      invalidRange={invalidRange} count={visibleProducts.length} total={items.length}
       change={(key, value) => update({ ...filters, [key]: value })} reset={() => update(defaults)} />}
-    <ProductList products={visibleProducts}
+    {!invalidRange && <ProductList products={visibleProducts}
       empty={!products.length ? 'В каталоге пока нет товаров.' : !items.length ? 'Здесь появятся товары, которые вы отметили сердцем.' : 'Ничего не найдено. Попробуйте изменить параметры.'}
-      action={items.length ? <Button onClick={() => update(defaults)}>Очистить фильтры</Button> : <Button component={Link} to="/catalog">В каталог</Button>} />
+      action={items.length ? <Button onClick={() => update(defaults)}>Очистить фильтры</Button> : <Button component={Link} to="/catalog">В каталог</Button>} />}
   </>
 }
