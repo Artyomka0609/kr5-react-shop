@@ -23,10 +23,16 @@ export default function Footer() {
         </nav>
         <section>
           <h2>На связи</h2>
-          <p><span aria-hidden="true">📍</span>Москва</p>
-          <Link className="footer-contact" to="/order?consultation=1"><span aria-hidden="true">✉️</span>Задать вопрос</Link>
-          <Link to="/#faq"><span aria-hidden="true">💬</span>Частые вопросы</Link>
-          <Link to="/cart"><span aria-hidden="true">🛒</span>Корзина и оформление</Link>
+          <a href="https://yandex.ru/maps/?rtext=~55.75692,37.61456&amp;rtt=auto" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">📍</span>Москва, ул. Тверская, 1
+          </a>
+          <a className="footer-contact" href="tel:+74951284736"><span aria-hidden="true">📞</span>+7 (495) 128-47-36</a>
+          <p><span aria-hidden="true">🕘</span>Ежедневно, 09:00–21:00</p>
+          <a href="mailto:hello@shopproject.example"><span aria-hidden="true">✉️</span>hello@shopproject.example</a>
+          <div className="footer-socials">
+            <a href="https://vk.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span>ВКонтакте ↗</a>
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📨</span>Telegram ↗</a>
+          </div>
         </section>
       </div>
       <div className="footer-base">
