@@ -27,7 +27,9 @@ export default function ProductPage() {
   if (!product) return <NotFoundPage product />
   const similar = similarProducts(products, product)
   return <>
-    <Link className="more back" to={state?.catalog || '/catalog'}><ArrowLeft size={18} />Назад в каталог</Link>
+    <Link className="more back" to={state?.catalog || '/catalog'}><ArrowLeft size={18} />
+      {state?.catalog?.startsWith('/favorites') ? 'Назад в избранное' : 'Назад в каталог'}
+    </Link>
     <section className="details">
       <div className="visual">
         <ProductPhoto product={product} />

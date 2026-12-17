@@ -55,7 +55,8 @@ export function Rating({ product }) {
 
 export default function ProductCard({ product }) {
   const { pathname, search } = useLocation()
-  const state = pathname === '/catalog' ? { catalog: pathname + search } : null
+  const listPath = pathname.replace(/\/$/, '')
+  const state = ['/catalog', '/favorites'].includes(listPath) ? { catalog: listPath + search } : null
   return <Card variant="outlined" component="article" className="product-card">
     <div className="visual" data-category={product.category}>
       <Link to={itemUrl(product)} state={state} tabIndex={-1} aria-hidden="true">
