@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material'
 import { ChevronUp, ShieldCheck } from 'lucide-react'
+import { contacts, routeUrl } from '../contacts'
 import Brand from './Brand'
 
 const year = new Date().getFullYear()
@@ -23,15 +24,17 @@ export default function Footer() {
         </nav>
         <section>
           <h2>На связи</h2>
-          <a href="https://yandex.ru/maps/?rtext=~55.75692,37.61456&amp;rtt=auto" target="_blank" rel="noopener noreferrer">
-            <span aria-hidden="true">📍</span>Москва, ул. Тверская, 1
+          <a href={routeUrl()} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">📍</span>{contacts.address}
           </a>
-          <a className="footer-contact" href="tel:+74951284736"><span aria-hidden="true">📞</span>+7 (495) 128-47-36</a>
-          <p><span aria-hidden="true">🕘</span>Ежедневно, 09:00–21:00</p>
-          <a href="mailto:hello@shopproject.example"><span aria-hidden="true">✉️</span>hello@shopproject.example</a>
+          <a className="footer-contact" href={contacts.phoneHref}><span aria-hidden="true">📞</span>{contacts.phone}</a>
+          <p><span aria-hidden="true">🕘</span>{contacts.hours}</p>
+          <a href={'mailto:' + contacts.email}><span aria-hidden="true">✉️</span>{contacts.email}</a>
           <div className="footer-socials">
-            <a href="https://vk.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span>ВКонтакте ↗</a>
-            <a href="https://t.me/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📨</span>Telegram ↗</a>
+            {contacts.socials.map(social =>
+              <a key={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">{social.icon}</span>{social.name} ↗
+              </a>)}
           </div>
         </section>
       </div>

@@ -72,11 +72,3 @@
   .spotlight-caption strong { font-size: 1.15rem; }
   .category-strip svg { width: 26px; height: 26px; padding: 5px; }
 }
-.about { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); }
-.about h1 span { color: var(--sage); }
-.about p:not(.eyebrow) { margin-block: 18px; color: var(--muted); line-height: 1.75; }
-.about .hero-actions { margin-top: 28px; }
-.about img { width: 100%; aspect-ratio: 1.2; border-radius: var(--radius); object-fit: cover; }
-@media (max-width: 48rem) {
-  .about { grid-template-columns: 1fr; }
-}

@@ -22,10 +22,11 @@ import { read, write } from './utils/storage'
 import './App.css'
 
 function StoreRoutes() {
-  const { pathname, key, state } = useLocation()
+  const { pathname, key, state, hash } = useLocation()
   useEffect(() => {
-    if (!state?.catalogKey) window.scrollTo(0, 0)
-  }, [pathname, key, state])
+    if (hash === '#contacts') document.getElementById('contacts')?.scrollIntoView()
+    else if (!state?.catalogKey) window.scrollTo(0, 0)
+  }, [pathname, key, state, hash])
   return <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/catalog" element={<CatalogPage key={state?.catalogKey || key} />} />
