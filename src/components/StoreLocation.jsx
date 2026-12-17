@@ -46,10 +46,9 @@ function Directions() {
   </div>
 }
 
-export default function StoreLocation() {
-  return <section className="section store-location" id="contacts">
-    <p className="eyebrow">Контакты</p>
-    <h2>Где мы находимся</h2>
+export default function StoreLocation({ standalone = false }) {
+  return <section className={standalone ? 'store-location' : 'section store-location'} id="contacts">
+    {standalone ? <h1>Контакты</h1> : <h2>Где мы находимся</h2>}
     <p className="location-intro">Наш офис находится в центре Москвы, в начале Тверской улицы, рядом с Манежной площадью и станцией метро «Охотный Ряд». Мы на связи каждый день с 9 утра до 9 вечера по московскому времени, включая выходные.</p>
     <div className="contact-grid">
       <div className="contact-info">

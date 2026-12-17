@@ -68,7 +68,7 @@ export default function OrderPage() {
   return <>
     <h1 className="heading">{result ? 'Готово' : checkout ? 'Оформление заказа' : 'Заявка на консультацию'}</h1>
     {result ? <div className="stack"><Alert severity="success">{result.title}</Alert>
-      <a download="ShopProject.txt" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(result.text)}>Скачать заявку</a>
+      <a download="Lynacy.txt" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(result.text)}>Скачать заявку</a>
       <Link to="/cart/orders">Мои заказы</Link><Link to="/catalog">Вернуться в каталог</Link></div>
       : <div className="split">
         <form className="panel stack" onSubmit={submit} noValidate>

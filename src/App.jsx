@@ -8,6 +8,7 @@ import ShopProvider from './components/ShopProvider'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
+import StoreLocation from './components/StoreLocation'
 import AboutPage from './pages/AboutPage'
 import CartLayout from './pages/CartLayout'
 import CatalogPage from './pages/CatalogPage'
@@ -34,6 +35,7 @@ function StoreRoutes() {
     <Route path="/favorites" element={<CatalogPage key={state?.catalogKey || key} favorites />} />
     <Route path="/compare" element={<ComparePage />} />
     <Route path="/about" element={<AboutPage />} />
+    <Route path="/contacts" element={<StoreLocation standalone />} />
     <Route path="/cart" element={<CartLayout />}>
       <Route index element={<CartPage />} />
       <Route path="orders" element={<OrdersPage />} />

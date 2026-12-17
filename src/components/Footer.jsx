@@ -39,7 +39,7 @@ export default function Footer() {
         </section>
       </div>
       <div className="footer-base">
-        <span>© {year} ShopProject. Все права защищены.</span>
+        <span>© {year} Lynacy. Все права защищены.</span>
         <button onClick={() => setPrivacy(true)}>Конфиденциальность</button>
         <span><ShieldCheck size={14} /> Данные хранятся в браузере</span>
       </div>

@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router-dom'
-import { ArrowLeftRight, Heart, House, Info, LayoutGrid, ShoppingCart } from 'lucide-react'
+import { ArrowLeftRight, Heart, House, Info, Phone, LayoutGrid, ShoppingCart } from 'lucide-react'
 import { useShop } from '../hooks/useShop'
 
 const pages = [
   { to: '/', label: 'Главная', icon: House },
   { to: '/catalog', label: 'Каталог', icon: LayoutGrid },
   { to: '/about', label: 'О нас', icon: Info },
+  { to: '/contacts', label: 'Контакты', icon: Phone },
 ]
 
 export default function ShopNavigation({ bottom = false, onNavigate }) {

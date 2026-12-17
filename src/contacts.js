@@ -2,7 +2,7 @@ export const contacts = {
   address: 'Москва, ул. Тверская, 1',
   phone: '+7 (495) 128-47-36',
   phoneHref: 'tel:+74951284736',
-  email: 'hello@shopproject.example',
+  email: 'hello@lynacy.example',
   hours: 'Ежедневно, 09:00–21:00',
   socials: [
     { name: 'ВКонтакте', url: 'https://vk.com/', icon: '💬' },
