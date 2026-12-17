@@ -16,7 +16,7 @@ export default function Footer() {
         <Brand />
         <nav aria-label="Разделы магазина">
           <h2>Покупателям</h2>
-          <Link to="/orders"><span aria-hidden="true">📦</span>Мои заказы</Link>
+          <Link to="/order?consultation=1"><span aria-hidden="true">💬</span>Задать вопрос</Link>
           <Link to="/catalog"><span aria-hidden="true">🎧</span>Каталог товаров</Link>
           <Link to="/favorites"><span aria-hidden="true">💚</span>Избранное</Link>
           <Link to="/compare"><span aria-hidden="true">📊</span>Сравнение моделей</Link>

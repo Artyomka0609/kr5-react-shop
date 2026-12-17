@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { getProducts } from './api/productsApi'
 import { useRequest } from './hooks/useRequest'
@@ -8,6 +8,8 @@ import ShopProvider from './components/ShopProvider'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
+import CartLayout from './pages/CartLayout'
 import CatalogPage from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import CartPage from './pages/CartPage'
@@ -20,20 +22,23 @@ import { read, write } from './utils/storage'
 import './App.css'
 
 function StoreRoutes() {
-  const { pathname, key, state, hash } = useLocation()
+  const { pathname, key, state } = useLocation()
   useEffect(() => {
-    if (hash === '#faq') document.getElementById('faq')?.scrollIntoView()
-    else if (!state?.catalogKey) window.scrollTo(0, 0)
-  }, [pathname, hash, key, state])
+    if (!state?.catalogKey) window.scrollTo(0, 0)
+  }, [pathname, key, state])
   return <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/catalog" element={<CatalogPage key={state?.catalogKey || key} />} />
     <Route path="/catalog/:productId" element={<ProductPage key={pathname} />} />
     <Route path="/favorites" element={<CatalogPage key={state?.catalogKey || key} favorites />} />
     <Route path="/compare" element={<ComparePage />} />
-    <Route path="/cart" element={<CartPage />} />
+    <Route path="/about" element={<AboutPage />} />
+    <Route path="/cart" element={<CartLayout />}>
+      <Route index element={<CartPage />} />
+      <Route path="orders" element={<OrdersPage />} />
+    </Route>
     <Route path="/order" element={<OrderPage key={key} />} />
-    <Route path="/orders" element={<OrdersPage />} />
+    <Route path="/orders" element={<Navigate to="/cart/orders" replace />} />
     <Route path="*" element={<NotFoundPage />} />
   </Routes>
 }

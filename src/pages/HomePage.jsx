@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, ChartNoAxesColumn, Headphones,
 import { Link } from 'react-router-dom'
 import ProductList from '../components/ProductList'
 import RecentlyViewed from '../components/RecentlyViewed'
+import ShopNavigation from '../components/ShopNavigation'
 import { price } from '../utils/productUtils'
 import { useShop } from '../hooks/useShop'
 
@@ -88,21 +89,6 @@ export default function HomePage() {
       <ProductList products={popular.length ? popular : products.slice(0, 4)} empty="В каталоге пока нет товаров." />
     </section>
     <RecentlyViewed products={products} />
-    <section className="section reading" id="faq">
-      <p className="eyebrow">Помощь покупателям</p>
-      <h2>Вопросы о магазине</h2>
-      <details className="faq">
-        <summary>Где сравнить модели?</summary>
-        <p>Нажмите «Сравнить» у двух или трёх товаров и откройте <Link to="/compare">сравнение</Link>. В таблице можно сопоставить цены и характеристики.</p>
-      </details>
-      <details className="faq">
-        <summary>Как оформить заказ?</summary>
-        <p>Добавьте товары в <Link to="/cart">корзину</Link>, проверьте количество и перейдите к оформлению. Заполните контактные данные и скачайте готовую заявку.</p>
-      </details>
-      <details className="faq">
-        <summary>Как повторить заказ?</summary>
-        <p>Откройте раздел <Link to="/orders">«Мои заказы»</Link> в том же браузере и нажмите «Повторить». Товары снова появятся в корзине.</p>
-      </details>
-    </section>
+    <ShopNavigation bottom />
   </>
 }
