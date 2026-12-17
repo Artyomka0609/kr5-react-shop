@@ -105,8 +105,9 @@
   .quick-links button { min-height: 40px; }
   .bottom-nav a { font-size: clamp(.62rem, 3vw, .74rem); }
 }
-@media (max-width: 395px) {
+@media (max-width: 560px) {
   .header-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 9px; padding-top: 6px; }
+  .header-inner .brand { display: none; }
   .site-nav { display: contents; }
   .site-nav .nav-tool { grid-row: 1; }
   .site-nav .nav-page { grid-row: 2; margin: 0; font-size: .79rem; }
